@@ -35,6 +35,17 @@ public class Practice {
         System.out.println(deptwiseHighestSalariedEmployee);
         System.out.println("===============================================");
 
+        // Second highest salaried employee from each department
+        Map<String, Employee> deptwiseSecondSalariedEmployee = employees.stream().collect(Collectors.groupingBy(
+                Employee::getDepartment, Collectors.toList()
+        )).entrySet().stream().collect(Collectors.toMap(
+                Map.Entry::getKey,
+                e -> e.getValue().stream().sorted(Comparator.comparingDouble(Employee::getSalary).reversed()).skip(1).findFirst().get()
+
+        ));
+
+        System.out.println(deptwiseSecondSalariedEmployee);
+
 
         //2. first non repeating word
         List<String> words =
@@ -249,5 +260,9 @@ public class Practice {
         int[] arr7 = {1, 2, 3, 4, 5};
         List<Integer> revArray = IntStream.rangeClosed(1, arr7.length).map(i -> arr7[arr7.length - i]).boxed().toList();
         System.out.println(revArray.toString());
+
+
+
+
     }
 }
